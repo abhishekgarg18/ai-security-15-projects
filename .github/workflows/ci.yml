@@ -1,0 +1,24 @@
+name: AI Security Projects Pytest Suite
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-all-15-projects:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run attack, defense, and pytest on all 15 projects
+        run: |
+          for d in [0-9][0-9]_*; do
+            echo "=== Testing $d ==="
+            (cd "$d" && python3 attack_demo.py && python3 defense.py && pytest test_security.py -v)
+          done
